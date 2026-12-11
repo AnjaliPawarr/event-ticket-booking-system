@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 
 class EventCreate(BaseModel):
@@ -35,3 +35,7 @@ class EventResponse(BaseModel):
     @classmethod
     def mark_utc(cls, value: datetime) -> datetime:
         return value.replace(tzinfo=timezone.utc)
+
+
+class AddSeatsRequest(BaseModel):
+    seats: StrictInt = Field(gt=0)

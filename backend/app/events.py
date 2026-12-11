@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies import get_current_user, require_admin
-from app.event_schemas import EventCreate, EventResponse
+from app.event_schemas import AddSeatsRequest, EventCreate, EventResponse
 from app.models import Event
 
 router = APIRouter(prefix="/api/events", tags=["events"])
@@ -22,11 +22,23 @@ router = APIRouter(prefix="/api/events", tags=["events"])
 def create_event(data: EventCreate, db: Session = Depends(get_db)):
     event = Event(**data.model_dump())
     db.add(event)
+    save_event(db)
+    return event
+
+
+def save_event(db: Session) -> None:
+    """Commit, turning a duplicate event code into a clear error."""
     try:
         db.commit()
     except IntegrityError:
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, "Event code already exists")
+
+
+def find_event(event_id: int, db: Session = Depends(get_db)) -> Event:
+    event = db.get(Event, event_id)
+    if event is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Event not found")
     return event
 
 
@@ -71,3 +83,37 @@ def search_events(
     if max_price is not None:
         query = query.filter(Event.price <= max_price)
     return query.all()
+
+
+@router.put("/{event_id}", response_model=EventResponse, dependencies=[Depends(require_admin)])
+def update_event(
+    data: EventCreate, event: Event = Depends(find_event), db: Session = Depends(get_db)
+):
+    for field, value in data.model_dump().items():
+        setattr(event, field, value)
+    save_event(db)
+    return event
+
+
+@router.delete(
+    "/{event_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_admin)],
+)
+def delete_event(event: Event = Depends(find_event), db: Session = Depends(get_db)):
+    db.delete(event)
+    db.commit()
+
+
+@router.post(
+    "/{event_id}/add-seats",
+    response_model=EventResponse,
+    dependencies=[Depends(require_admin)],
+)
+def add_seats(
+    data: AddSeatsRequest, event: Event = Depends(find_event), db: Session = Depends(get_db)
+):
+    # The database does the addition, so parallel requests cannot overwrite each other
+    event.seats_available = Event.seats_available + data.seats
+    db.commit()
+    return event

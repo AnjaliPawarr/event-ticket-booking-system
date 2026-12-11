@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import String
+from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -27,3 +27,15 @@ class Event(Base):
     starts_at: Mapped[datetime]  # stored as UTC
     price: Mapped[int]  # whole rupees, avoids float rounding
     seats_available: Mapped[int]
+
+
+class Booking(Base):
+    __tablename__ = "bookings"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    event_id: Mapped[int] = mapped_column(ForeignKey("events.id"), index=True)
+    tickets: Mapped[int]
+    total_price: Mapped[int]  # fixed at booking time
+    booked_at: Mapped[datetime]  # stored as UTC
+    status: Mapped[str] = mapped_column(String(20), default="confirmed")

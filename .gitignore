@@ -1,5 +1,19 @@
+# Python
 __pycache__/
+*.py[cod]
+.pytest_cache/
 .venv/
-*.db
+venv/
+
+# Environment variables
 .env
+
+# Node
 node_modules/
+dist/
+
+# IDE
+.idea/
+
+# Database
+*.db

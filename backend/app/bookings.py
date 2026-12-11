@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -83,3 +83,46 @@ def booking_error(event: Event | None, now: datetime) -> HTTPException:
 @router.get("/bookings/me", response_model=list[BookingResponse])
 def my_bookings(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return db.query(Booking).filter(Booking.user_id == user.id).order_by(Booking.id.desc()).all()
+
+
+@router.post("/bookings/{booking_id}/cancel", response_model=BookingResponse)
+def cancel_booking(
+    booking_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    # Only one request can move a booking from confirmed to cancelled
+    cancelled = db.execute(
+        update(Booking)
+        .where(
+            Booking.id == booking_id,
+            Booking.user_id == user.id,
+            Booking.status == "confirmed",
+            Booking.event_id.in_(select(Event.id).where(Event.starts_at > now)),
+        )
+        .values(status="cancelled")
+        .returning(Booking.event_id, Booking.tickets)
+    ).first()
+
+    if cancelled is None:
+        raise cancel_error(db.get(Booking, booking_id), user)
+
+    db.execute(
+        update(Event)
+        .where(Event.id == cancelled.event_id)
+        .values(seats_available=Event.seats_available + cancelled.tickets)
+    )
+    db.commit()  # status and seats are saved together
+    return db.get(Booking, booking_id)
+
+
+def cancel_error(booking: Booking | None, user: User) -> HTTPException:
+    """Explain why nothing was cancelled."""
+    if booking is None:
+        return HTTPException(status.HTTP_404_NOT_FOUND, "Booking not found")
+    if booking.user_id != user.id:
+        return HTTPException(status.HTTP_403_FORBIDDEN, "You can only cancel your own booking")
+    if booking.status == "cancelled":
+        return HTTPException(status.HTTP_409_CONFLICT, "Booking is already cancelled")
+    return HTTPException(status.HTTP_400_BAD_REQUEST, "Event has already started")

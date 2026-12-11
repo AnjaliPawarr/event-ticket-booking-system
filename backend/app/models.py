@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import ForeignKey, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
@@ -39,3 +39,13 @@ class Booking(Base):
     total_price: Mapped[int]  # fixed at booking time
     booked_at: Mapped[datetime]  # stored as UTC
     status: Mapped[str] = mapped_column(String(20), default="confirmed")
+
+    event: Mapped["Event"] = relationship()
+
+    @property
+    def event_name(self) -> str:
+        return self.event.name
+
+    @property
+    def event_starts_at(self) -> datetime:
+        return self.event.starts_at

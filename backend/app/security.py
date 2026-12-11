@@ -9,6 +9,7 @@ import jwt
 SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_urlsafe(32)
 ALGORITHM = "HS256"
 TOKEN_LIFETIME = timedelta(minutes=60)
+MAX_PASSWORD_BYTES = 72  # bcrypt's limit
 
 
 def hash_password(password: str) -> str:
@@ -16,6 +17,8 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(password: str, password_hash: str) -> bool:
+    if len(password.encode()) > MAX_PASSWORD_BYTES:
+        return False
     return bcrypt.checkpw(password.encode(), password_hash.encode())
 
 

@@ -25,8 +25,10 @@ class BookingResponse(BaseModel):
     total_price: int
     booked_at: datetime
     status: str
+    event_name: str
+    event_starts_at: datetime
 
-    @field_validator("booked_at")
+    @field_validator("booked_at", "event_starts_at")
     @classmethod
     def mark_utc(cls, value: datetime) -> datetime:
         return value.replace(tzinfo=timezone.utc)

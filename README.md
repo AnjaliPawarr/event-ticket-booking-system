@@ -196,10 +196,12 @@ Using AI made it much faster to set up two projects and write many tests, and th
 ![My Bookings](screenshots/my-bookings.png)
 
 ### Admin Dashboard
-![Admin Dashboard](screenshots/admin-pages.png)
+
+![Admin Dashboard](screenshots/admin-page.png)
 
 ## Author
 
-Anjali Pawar
+Anjali Pawarcd "$HOME\Downloads\kata-step1"
+git ls-files .idea
 
 GitHub: https://github.com/AnjaliPawarr

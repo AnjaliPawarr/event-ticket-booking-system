@@ -6,3 +6,4 @@ pyjwt
 bcrypt
 pytest
 httpx
+pytest-cov

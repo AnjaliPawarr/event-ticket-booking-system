@@ -1,0 +1,29 @@
+﻿
+> test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/Anjali Pawar/Downloads/kata-step1/frontend
+
+ ✓ tests/BookingsPage.test.jsx > lists the user's bookings 254ms
+ ✓ tests/EventsPage.test.jsx > lists events 262ms
+ ✓ tests/AdminPage.test.jsx > creates an event with numbers and a UTC time 398ms
+ ✓ tests/BookingsPage.test.jsx > offers cancel only for bookings that can still be cancelled 224ms
+ ✓ tests/BookingsPage.test.jsx > cancels a booking 106ms
+ ✓ tests/EventsPage.test.jsx > disables booking for sold out and started events 274ms
+ ✓ tests/AdminPage.test.jsx > updates an event 172ms
+ ✓ tests/AuthPage.test.jsx > logs in and hands the token to the app 670ms
+ ✓ tests/AdminPage.test.jsx > deletes an event 76ms
+ ✓ tests/AdminPage.test.jsx > adds seats 144ms
+ ✓ tests/AdminPage.test.jsx > admin sees 1 Admin tab 12ms
+ ✓ tests/AdminPage.test.jsx > user sees 0 Admin tab 8ms
+ ✓ tests/EventsPage.test.jsx > books the chosen number of tickets 223ms
+ ✓ tests/EventsPage.test.jsx > searches using only the filled filters 145ms
+ ✓ tests/AuthPage.test.jsx > shows the error sent by the server 434ms
+ ✓ tests/AuthPage.test.jsx > registers and then logs in 461ms
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  12:20:17
+   Duration  13.33s (environment 64%, setup 20%, tests 8%, import 5%, transform 2%)
+

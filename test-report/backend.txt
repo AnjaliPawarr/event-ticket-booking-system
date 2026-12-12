@@ -1,0 +1,87 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Anjali Pawar\Downloads\kata-step1\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Anjali Pawar\Downloads\kata-step1\backend
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 53 items
+
+tests/test_backend_fixes.py::test_my_bookings_shows_event_name_and_time PASSED [  1%]
+tests/test_backend_fixes.py::test_register_rejects_too_long_password PASSED [  3%]
+tests/test_backend_fixes.py::test_login_with_too_long_password_is_just_invalid PASSED [  5%]
+tests/test_booking.py::test_booking_stores_record_and_reduces_seats PASSED [  7%]
+tests/test_booking.py::test_invalid_ticket_count_changes_nothing[0-422] PASSED [  9%]
+tests/test_booking.py::test_invalid_ticket_count_changes_nothing[-1-422] PASSED [ 11%]
+tests/test_booking.py::test_invalid_ticket_count_changes_nothing[1.5-422] PASSED [ 13%]
+tests/test_booking.py::test_invalid_ticket_count_changes_nothing[2-422] PASSED [ 15%]
+tests/test_booking.py::test_invalid_ticket_count_changes_nothing[101-409] PASSED [ 16%]
+tests/test_booking.py::test_past_event_cannot_be_booked PASSED           [ 18%]
+tests/test_booking.py::test_parallel_requests_cannot_overbook PASSED     [ 20%]
+tests/test_booking.py::test_my_bookings_keeps_old_price_and_hides_other_users PASSED [ 22%]
+tests/test_booking.py::test_event_with_bookings_cannot_be_deleted PASSED [ 24%]
+tests/test_cancel_booking.py::test_owner_cancels_and_seats_return PASSED [ 26%]
+tests/test_cancel_booking.py::test_parallel_cancels_return_seats_once PASSED [ 28%]
+tests/test_cancel_booking.py::test_only_the_owner_can_cancel PASSED      [ 30%]
+tests/test_cancel_booking.py::test_cannot_cancel_after_event_starts PASSED [ 32%]
+tests/test_cancel_booking.py::test_unknown_booking_returns_404 PASSED    [ 33%]
+tests/test_cors.py::test_only_the_frontend_origin_is_allowed[http://localhost:5173-http://localhost:5173] PASSED [ 35%]
+tests/test_cors.py::test_only_the_frontend_origin_is_allowed[http://evil.example-None] PASSED [ 37%]
+tests/test_create_admin.py::test_creates_new_admin PASSED                [ 39%]
+tests/test_create_admin.py::test_promotes_existing_user_and_resets_password PASSED [ 41%]
+tests/test_create_event.py::test_create_event_requires_token PASSED      [ 43%]
+tests/test_create_event.py::test_normal_user_cannot_create_event PASSED  [ 45%]
+tests/test_create_event.py::test_admin_creates_event PASSED              [ 47%]
+tests/test_create_event.py::test_duplicate_event_code_is_rejected PASSED [ 49%]
+tests/test_create_event.py::test_negative_seats_are_rejected PASSED      [ 50%]
+tests/test_list_search_events.py::test_list_requires_token PASSED        [ 52%]
+tests/test_list_search_events.py::test_list_shows_only_upcoming_events_soonest_first PASSED [ 54%]
+tests/test_list_search_events.py::test_search_filters[params0-expected0] PASSED [ 56%]
+tests/test_list_search_events.py::test_search_filters[params1-expected1] PASSED [ 58%]
+tests/test_list_search_events.py::test_search_filters[params2-expected2] PASSED [ 60%]
+tests/test_list_search_events.py::test_search_filters[params3-expected3] PASSED [ 62%]
+tests/test_list_search_events.py::test_search_filters[params4-expected4] PASSED [ 64%]
+tests/test_list_search_events.py::test_search_filters[params5-expected5] PASSED [ 66%]
+tests/test_list_search_events.py::test_search_filters[params6-expected6] PASSED [ 67%]
+tests/test_list_search_events.py::test_search_filters[params7-expected7] PASSED [ 69%]
+tests/test_login.py::test_login_returns_token PASSED                     [ 71%]
+tests/test_login.py::test_wrong_password_and_unknown_email_look_the_same PASSED [ 73%]
+tests/test_manage_events.py::test_admin_updates_event PASSED             [ 75%]
+tests/test_manage_events.py::test_update_rejects_code_of_another_event PASSED [ 77%]
+tests/test_manage_events.py::test_admin_deletes_event PASSED             [ 79%]
+tests/test_manage_events.py::test_admin_adds_seats PASSED                [ 81%]
+tests/test_manage_events.py::test_add_seats_rejects_invalid_number[0] PASSED [ 83%]
+tests/test_manage_events.py::test_add_seats_rejects_invalid_number[-5] PASSED [ 84%]
+tests/test_manage_events.py::test_add_seats_rejects_invalid_number[1.5] PASSED [ 86%]
+tests/test_manage_events.py::test_add_seats_rejects_invalid_number[10] PASSED [ 88%]
+tests/test_manage_events.py::test_unknown_event_returns_404 PASSED       [ 90%]
+tests/test_manage_events.py::test_normal_user_cannot_manage_events PASSED [ 92%]
+tests/test_register.py::test_register_creates_user_without_exposing_password PASSED [ 94%]
+tests/test_register.py::test_register_rejects_duplicate_email PASSED     [ 96%]
+tests/test_register.py::test_register_ignores_role_sent_by_client PASSED [ 98%]
+tests/test_register.py::test_register_rejects_short_password PASSED      [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Anjali Pawar\Downloads\kata-step1\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.7-final-0 _______________
+
+Name                   Stmts   Miss  Cover
+------------------------------------------
+app\__init__.py            0      0   100%
+app\auth.py               26      0   100%
+app\bookings.py           53      1    98%
+app\create_admin.py       21      6    71%
+app\database.py           11      4    64%
+app\dependencies.py       24      3    88%
+app\event_schemas.py      21      0   100%
+app\events.py             69      0   100%
+app\main.py               15      2    87%
+app\models.py             30      0   100%
+app\schemas.py            15      0   100%
+app\security.py           19      0   100%
+------------------------------------------
+TOTAL                    304     16    95%
+======================= 53 passed, 1 warning in 50.95s ========================

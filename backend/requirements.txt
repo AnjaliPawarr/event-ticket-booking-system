@@ -7,3 +7,5 @@ bcrypt
 pytest
 httpx
 pytest-cov
+psycopg[binary]
+python-dotenv

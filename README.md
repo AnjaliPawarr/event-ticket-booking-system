@@ -1,14 +1,14 @@
 # Event Ticket Booking System
 
 A full-stack web app where users search events and book tickets, and admins manage events and seats. Built as a TDD kata: the backend is a FastAPI REST API with a SQLite database, and the frontend is a React single-page app.
-
+live- https://event-ticket-booking-system-pi-lilac.vercel.app/
 ## Tech Stack
 
 | Area | Tools |
 |---|---|
 | Frontend | React 19, JavaScript, Tailwind CSS 4, Vite |
 | Backend | Python, FastAPI, SQLAlchemy, Pydantic |
-| Database | SQLite (a file on disk, not in-memory) |
+| Database | PostgreSQL (Neon) |
 | Auth & security | JWT (PyJWT), bcrypt |
 | Testing | Pytest, HTTPX (backend) · Vitest, React Testing Library (frontend) |
 | Tooling | Git and GitHub |

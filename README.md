@@ -1,7 +1,9 @@
 # Event Ticket Booking System
 
 A full-stack web app where users search events and book tickets, and admins manage events and seats. Built as a TDD kata: the backend is a FastAPI REST API with a SQLite database, and the frontend is a React single-page app.
-live- https://event-ticket-booking-system-pi-lilac.vercel.app/
+
+**Live app:** https://event-ticket-booking-system-pi-lilac.vercel.app
+**API docs:** https://event-ticket-booking-system-dd2c.onrender.com/docs
 ## Tech Stack
 
 | Area | Tools |
